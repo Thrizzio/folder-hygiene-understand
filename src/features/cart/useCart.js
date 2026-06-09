@@ -1,12 +1,11 @@
-import { useState, useEffect } from 'react';
-import { getCartFromLocal, saveCartLocally } from './cartService';
-
-// This is a simple hook that would normally be used with a Context,
-// but in this "simplified" flat structure, we'll keep it as a hook
-// that components can use to interact with the global state 
-// (provided we wrap the app in a provider in App.jsx)
+import { useEffect } from 'react';
+import { saveCartLocally } from './cartService';
 
 export const useCart = (cart, setCart) => {
+  useEffect(() => {
+    saveCartLocally(cart);
+  }, [cart]);
+
   const addToCart = (product) => {
     setCart((prevCart) => {
       const existingItem = prevCart.find((item) => item.id === product.id);
